@@ -155,3 +155,40 @@ output = F(x) + x
 - Prevents degradation of information as depth increases
 - Cures vanishing gradients in very deep networks (ResNet showed 100+ layers become trainable)
 - Essential best practice whenever stacking more than a few layers
+
+---
+
+## Loss Functions
+
+The loss function (objective function) measures how far the model's predictions are from the true targets. The optimizer minimizes this scalar value via backpropagation.
+
+### Regression
+
+| Loss | Formula | Notes |
+|---|---|---|
+| Mean Squared Error (MSE) | `mean((y - ŷ)²)` | Penalizes large errors heavily; sensitive to outliers |
+| Mean Absolute Error (MAE) | `mean(|y - ŷ|)` | More robust to outliers; gradients are constant in magnitude |
+| Huber | MSE for small errors, MAE for large | Best of both: smooth near zero, robust far from zero |
+
+### Classification
+
+| Loss | Use case | Notes |
+|---|---|---|
+| Binary Cross-Entropy | Binary classification (sigmoid output) | `−(y log ŷ + (1−y) log(1−ŷ))` |
+| Categorical Cross-Entropy | Multi-class (one-hot labels, softmax output) | `−Σ y_i log ŷ_i` |
+| Sparse Categorical Cross-Entropy | Multi-class (integer labels) | Same as categorical CE, avoids one-hot encoding |
+| Focal Loss | Class-imbalanced detection (e.g., RetinaNet) | Down-weights easy examples: `−(1−ŷ)^γ log ŷ` |
+
+### Generative / Distribution Matching
+
+| Loss | Use case | Notes |
+|---|---|---|
+| KL Divergence | VAE regularization term | Measures how far the learned distribution is from the prior `N(0,1)` |
+| Reconstruction Loss + KL | VAE total loss | `reconstruction_loss + β × KL_loss` |
+| Denoising MSE | Diffusion model training | MSE between predicted noise and actual noise added at each timestep |
+
+### Key Concepts
+
+- **Loss vs. metric**: The loss must be differentiable (used for gradient descent). A metric (accuracy, F1) is human-readable but may not be differentiable.
+- **Choosing a loss**: Match the loss to the output activation — sigmoid → binary CE, softmax → categorical CE, linear → MSE/MAE.
+- **Label smoothing**: Replace hard `0/1` targets with `ε/(K-1)` and `1-ε` to prevent overconfident predictions; improves generalization.

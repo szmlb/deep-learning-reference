@@ -38,6 +38,10 @@
 | LayerNormalization | Normalizes per-sequence; preferred for text / Transformers |
 | Dropout | Randomly zeroes activations during training; reduces overfitting |
 | Residual connection | Adds layer input to its output; prevents vanishing gradients |
+| MSE / MAE / Huber | Regression losses (MSE sensitive to outliers; MAE robust; Huber balanced) |
+| Binary / Categorical Cross-Entropy | Classification losses; match to sigmoid / softmax output respectively |
+| Focal Loss | Cross-entropy variant that down-weights easy examples; used for class imbalance |
+| KL Divergence | Measures distance between distributions; used as VAE regularization term |
 
 ## Techniques
 
